@@ -8,6 +8,7 @@ Free, for Mac and Windows. Your notes stay on your own computer.
 
 - Floats on top of every other window
 - Sliders for how see-through the film and the text are
+- Three film colours: dark, white and yellow, each with an outline so the edges are easy to see
 - Click-through: the mouse reaches the app underneath while the control bar still works
 - Play: scrolls the notes automatically at the speed you choose
 - One button parks it at the top centre of the screen, under the camera

@@ -18,14 +18,18 @@
 
   /* ---------- Notes and appearance ---------- */
   const notes = $("notes");
-  const look = { film: store.get("film", 30), ink: store.get("ink", 92), size: store.get("size", 24), darkInk: store.get("darkInk", false) };
+  const look = { film: store.get("film", 30), ink: store.get("ink", 92), size: store.get("size", 24),
+    // 0 = dark film with light text, 1 = white film with dark text, 2 = yellow film with dark text.
+    theme: store.get("theme", store.get("darkInk", false) ? 1 : 0) };
+  const THEMES = ["Dark", "White", "Yellow"];
   function applyLook() {
     const root = document.documentElement.style;
     root.setProperty("--film", look.film / 100);
     root.setProperty("--ink", look.ink / 100);
     root.setProperty("--size", look.size);
-    document.body.classList.toggle("dark-ink", look.darkInk);
-    $("tone").textContent = look.darkInk ? "Light text" : "Dark text";
+    document.body.classList.toggle("theme-white", look.theme === 1);
+    document.body.classList.toggle("theme-yellow", look.theme === 2);
+    $("tone").textContent = "Colour: " + THEMES[look.theme];
     $("film").value = look.film;
     $("ink").value = look.ink;
   }
@@ -36,7 +40,7 @@
   $("ink").addEventListener("input", (e) => setLook("ink", +e.target.value));
   $("smaller").onclick = () => setLook("size", Math.max(12, look.size - 2));
   $("bigger").onclick = () => setLook("size", Math.min(56, look.size + 2));
-  $("tone").onclick = () => setLook("darkInk", !look.darkInk);
+  $("tone").onclick = () => setLook("theme", (look.theme + 1) % THEMES.length);
   applyLook();
 
   /* ---------- Scrolling and Play ---------- */
