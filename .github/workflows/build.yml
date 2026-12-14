@@ -17,10 +17,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
+          # GitHub's Intel Mac machines. The installer still runs on both Intel and Apple-chip Macs.
+          - os: macos-15-intel
             flag: --mac
+            artifact: installer-macos-latest
           - os: windows-latest
             flag: --win
+            artifact: installer-windows-latest
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +41,7 @@ jobs:
       - name: Keep the installer with this run
         uses: actions/upload-artifact@v4
         with:
-          name: installer-${{ matrix.os }}
+          name: ${{ matrix.artifact }}
           path: |
             dist/*.dmg
             dist/*.exe
