@@ -28,6 +28,8 @@
     ],
     "mac": {
       "category": "public.app-category.productivity",
+      "identity": "-",
+      "hardenedRuntime": false,
       "target": [
         {
           "target": "dmg",
