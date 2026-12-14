@@ -104,6 +104,13 @@
   $("through").onclick = () => setClickThrough(!clickThrough, true);
 
   /* ---------- Window buttons ---------- */
+  let sizeIndex = store.get("sizeIndex", 0);
+  if (sizeIndex) api.setSize(sizeIndex);
+  $("size").onclick = () => {
+    sizeIndex = (sizeIndex + 1) % 4;
+    store.set("sizeIndex", sizeIndex);
+    api.setSize(sizeIndex);
+  };
   $("camera").onclick = () => api.underCamera();
   $("hide").onclick = () => api.toggleVisible();
   $("quit").onclick = () => api.quit();

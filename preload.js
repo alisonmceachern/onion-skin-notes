@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld("osn", {
   platform: process.platform,
   setIgnore: (on) => ipcRenderer.send("osn:set-ignore", !!on),
   underCamera: () => ipcRenderer.send("osn:under-camera"),
+  setSize: (index) => ipcRenderer.send("osn:size", index),
   toggleVisible: () => ipcRenderer.send("osn:hide"),
   setProtect: (on) => ipcRenderer.send("osn:protect", !!on),
   quit: () => ipcRenderer.send("osn:quit"),

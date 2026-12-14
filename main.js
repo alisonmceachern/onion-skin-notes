@@ -20,6 +20,28 @@ function placeUnderCamera() {
   win.setPosition(Math.round(area.x + (area.width - bounds.width) / 2), area.y + 2);
 }
 
+// Window sizes the Size button steps through: width and height.
+const SIZES = [[680, 250], [680, 420], [920, 320], [920, 560]];
+
+function applySize(index) {
+  if (!win) return;
+  const [width, height] = SIZES[((Number(index) || 0) % SIZES.length + SIZES.length) % SIZES.length];
+  const bounds = win.getBounds();
+  const area = screen.getDisplayMatching(bounds).workArea;
+  // Keep the top edge where it is and the window centred on the same spot, inside the screen.
+  let x = Math.round(bounds.x + (bounds.width - width) / 2);
+  x = Math.max(area.x, Math.min(x, area.x + area.width - width));
+  const y = Math.max(area.y, Math.min(bounds.y, area.y + area.height - height));
+  const target = { x, y, width, height };
+  win.setBounds(target);
+  // Windows can refuse to resize a window the user cannot drag-resize; unlock it for the change if so.
+  if (win.getBounds().width !== width || win.getBounds().height !== height) {
+    win.setResizable(true);
+    win.setBounds(target);
+    win.setResizable(isMac);
+  }
+}
+
 function toggleVisible() {
   if (!win) return;
   if (win.isVisible()) win.hide();
@@ -118,6 +140,7 @@ function start() {
     else win.setIgnoreMouseEvents(false);
   });
   ipcMain.on("osn:under-camera", (event) => { if (fromWindow(event)) placeUnderCamera(); });
+  ipcMain.on("osn:size", (event, index) => { if (fromWindow(event)) applySize(index); });
   ipcMain.on("osn:hide", (event) => { if (fromWindow(event)) toggleVisible(); });
   ipcMain.on("osn:quit", (event) => { if (fromWindow(event)) app.quit(); });
   ipcMain.on("osn:protect", (event, on) => { if (fromWindow(event)) win.setContentProtection(!!on); });
@@ -134,6 +157,13 @@ if (!app.requestSingleInstanceLock()) {
 } else {
   app.on("second-instance", () => { if (win) win.show(); });
   app.whenReady().then(start);
+  // Clicking the Dock icon brings hidden notes back.
+  app.on("activate", () => {
+    if (win && !win.isVisible()) {
+      win.show();
+      buildTray();
+    }
+  });
   app.on("window-all-closed", () => app.quit());
   app.on("will-quit", () => globalShortcut.unregisterAll());
 }
