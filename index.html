@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>Onion Skin Notes</title>
+<style>
+/* One translucent sheet filling the window: a slim control bar on top, the notes below. */
+:root{
+  color-scheme:light;
+  --film-rgb:16,17,22; --ink-rgb:255,255,255; --film:.30; --ink:.92; --size:24;
+  --bar:#15161c; --bar-ink:#f2f1ec; --bar-dim:#a9a8a2; --accent:#ffb347;
+  --ui:"Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+html,body{height:100%;margin:0;overflow:hidden;font-family:var(--ui);background:transparent}
+body.dark-ink{--film-rgb:255,255,255;--ink-rgb:14,15,20}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+#sheet{width:100%;height:100%;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;position:relative;
+  background:rgba(var(--film-rgb),var(--film))}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 8px;background:var(--bar);color:var(--bar-ink);font-size:12px;
+  opacity:.45;transition:opacity .15s}
+body.ct #bar{opacity:.28}
+#bar:hover,#bar:focus-within{opacity:1}
+#grip{flex:1 1 90px;min-width:70px;padding:4px 2px;font-weight:600;letter-spacing:.02em;white-space:nowrap;cursor:grab;
+  -webkit-app-region:drag;app-region:drag;user-select:none}
+body.ct #grip{-webkit-app-region:no-drag;app-region:no-drag;cursor:default}
+#bar label{display:flex;align-items:center;gap:5px;color:var(--bar-dim)}
+#bar input[type=range]{width:64px;accent-color:var(--accent)}
+#bar button{background:#2a2c36;color:var(--bar-ink);border:1px solid #3d404d;border-radius:6px;padding:3px 8px;cursor:pointer;white-space:nowrap}
+#bar button:hover{background:#373a47}
+#bar button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#1b1407;font-weight:600}
+#bar button[hidden]{display:none}
+#notes{flex:1;min-height:0;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:transparent;padding:10px 16px 14px;
+  font-family:var(--ui);font-weight:600;line-height:1.4;font-size:calc(var(--size)*1px);
+  color:rgba(var(--ink-rgb),var(--ink));
+  text-shadow:0 0 2px rgba(var(--film-rgb),.95),0 0 5px rgba(var(--film-rgb),.7);
+  scrollbar-width:thin;scrollbar-color:rgba(var(--ink-rgb),.35) transparent}
+#notes::placeholder{color:rgba(var(--ink-rgb),.55)}
+body.ct #notes{caret-color:transparent}
+#status{position:absolute;right:8px;bottom:6px;max-width:80%;padding:3px 9px;border-radius:6px;background:var(--bar);color:var(--bar-ink);
+  font-size:12px;pointer-events:none}
+#status:empty{display:none}
+</style>
+</head>
+<body>
+<div id="sheet">
+  <div id="bar">
+    <div id="grip" title="Drag here to move the window">Onion Skin Notes</div>
+    <label for="film" title="How solid the film behind the text is">Film <input id="film" type="range" min="0" max="85" step="1"></label>
+    <label for="ink" title="How solid the text is">Text <input id="ink" type="range" min="25" max="100" step="1"></label>
+    <button id="smaller" type="button" title="Smaller text" aria-label="Smaller text">A-</button>
+    <button id="bigger" type="button" title="Bigger text" aria-label="Bigger text">A+</button>
+    <button id="tone" type="button" title="Switch between light text and dark text">Dark text</button>
+    <button id="top" type="button" title="Jump back to the start of the notes">Top</button>
+    <button id="up" type="button" aria-label="Scroll up">&#9650;</button>
+    <button id="down" type="button" aria-label="Scroll down">&#9660;</button>
+    <button id="play" type="button" aria-pressed="false">Play</button>
+    <label for="speed" title="How fast Play scrolls">Speed <input id="speed" type="range" min="5" max="120" step="1"></label>
+    <button id="camera" type="button" title="Move to the top centre of the screen, under the camera">Under camera</button>
+    <button id="through" type="button" aria-pressed="false">Click-through</button>
+    <button id="protect" type="button" aria-pressed="false" hidden title="Keep the notes out of screen shares and recordings, including entire-screen ones">Hide from capture</button>
+    <button id="hide" type="button">Hide</button>
+    <button id="quit" type="button" title="Quit Onion Skin Notes">Quit</button>
+  </div>
+  <textarea id="notes" spellcheck="false" placeholder="Type or paste your notes here. They save as you type."></textarea>
+  <div id="status" role="status"></div>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>

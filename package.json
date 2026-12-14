@@ -1,0 +1,55 @@
+{
+  "name": "onion-skin-notes",
+  "productName": "Onion Skin Notes",
+  "version": "0.1.0",
+  "description": "See-through notes that float over your screen and let clicks pass through.",
+  "author": "AM Learning",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "ca.amlearning.onionskinnotes",
+    "productName": "Onion Skin Notes",
+    "artifactName": "Onion-Skin-Notes-${version}-${os}.${ext}",
+    "icon": "assets/icon.png",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "assets/**"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    }
+  }
+}
