@@ -1,7 +1,7 @@
 {
   "name": "onion-skin-notes",
   "productName": "Onion Skin Notes",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "See-through notes that float over your screen and let clicks pass through.",
   "author": "AM Learning",
   "private": true,
@@ -17,7 +17,7 @@
   "build": {
     "appId": "ca.amlearning.onionskinnotes",
     "productName": "Onion Skin Notes",
-    "artifactName": "Onion-Skin-Notes-${version}-${os}.${ext}",
+    "artifactName": "Onion-Skin-Notes-${os}.${ext}",
     "icon": "assets/icon.png",
     "files": [
       "main.js",
