@@ -40,6 +40,8 @@ body.ct #grip{-webkit-app-region:no-drag;app-region:no-drag;cursor:default}
   text-shadow:0 0 2px rgba(var(--film-rgb),.95),0 0 5px rgba(var(--film-rgb),.7);
   scrollbar-width:thin;scrollbar-color:rgba(var(--ink-rgb),.35) transparent}
 #notes::placeholder{color:rgba(var(--ink-rgb),.55)}
+/* No glow on yellow: a yellow halo around dark text reads as highlighter and tires the eyes. */
+body.theme-yellow #notes{text-shadow:none}
 body.ct #notes{caret-color:transparent}
 #status{position:absolute;right:8px;bottom:6px;max-width:80%;padding:3px 9px;border-radius:6px;background:var(--bar);color:var(--bar-ink);
   font-size:12px;pointer-events:none}

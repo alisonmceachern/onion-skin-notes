@@ -39,7 +39,7 @@ The Mac limit comes from macOS 15 and later, which no longer lets an app keep it
 
 ## Known limits in this version
 
-- The installers are not signed yet, so Mac and Windows will warn before opening them.
+- The Mac installer is signed and notarized. The Windows installer is not signed yet, so Windows will warn before running it.
 - Dragging the window's edge to resize it works on Mac only. The Size button works on both.
 - The Windows build has not been tested.
 
