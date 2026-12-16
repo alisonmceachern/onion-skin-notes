@@ -1,7 +1,7 @@
 {
   "name": "onion-skin-notes",
   "productName": "Onion Skin Notes",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "See-through notes that float over your screen and let clicks pass through.",
   "author": "AM Learning",
   "private": true,
